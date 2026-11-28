@@ -34,7 +34,7 @@ struct hybrid_reverb
     value_inport<i32> vintage;
     value_inport<bool> freeze;
     value_inport<bool> eqon;
-    value_inport<bool> send;
+    value_inport<bool> wetonly;
     audio_outport<f32<2>> out;
     audio_outport<f32<4>> ui_a;   // input level, wet level, decay (s), size factor
     audio_outport<f32<4>> ui_b;   // damping 0..1, freeze 0/1, algorithm, time (s)
@@ -776,7 +776,7 @@ struct hybrid_reverb
         s_sh = s_sh + kc * (0.35 * shim - s_sh);
         s_pd = s_pd + kc * (clampf(predelay, 0.0, 250.0) * 0.001 * fs - s_pd);
         f32 t_mix = 0.01 * clampf(mix, 0.0, 100.0);
-        if (send)
+        if (wetonly)
             t_mix = 1.0;
         s_mix = s_mix + kc * (t_mix - s_mix);
         s_width = s_width + kc * (0.01 * clampf(width, 0.0, 200.0) - s_width);

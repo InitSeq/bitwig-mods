@@ -91,7 +91,7 @@ def hybrid_reverb(name="Hybrid Reverb", uuid_key="coldforge/kiln", sizes=FULL, d
                rect=(k(sp, 1), r2 + 3, 24, 4), tooltip="Serial: the space feeds the algorithm · Parallel: both from "
                                                        "the input · Algorithm or Space alone")
 
-    dev.toggle("send", "Send", default=False, button=(SECTIONS[o][0] + 28, 1, 11, 4), tooltip="100 % wet, for a return track")
+    dev.toggle("wetonly", "Send", default=False, button=(SECTIONS[o][0] + 28, 1, 11, 4), tooltip="100 % wet, for a return track")
     dev.param("predelay", "Predelay", 0, 250, 0, unit_text="ms", domain=Domain.CUBE_ROOT, knob=(k(o, 0), r1))
     dev.param("width", "Width", 0, 200, 100, unit_text="%", knob=(k(o, 1), r1))
     dev.param("mix", "Dry/Wet", 0, 100, 35, unit_text="%", knob=(k(o, 2), r1))

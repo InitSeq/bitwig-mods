@@ -19,7 +19,7 @@ FS = 48000
 DEFAULTS = dict(predelay=0.0, decay=2.5, size=100.0, damping=40.0, modulation=25.0, shimmer=50.0,
                 irsize=100.0, irattack=0.0, irdecay=100.0, blend=100.0, lowcut=20.0, highcut=20000.0,
                 lowshelf=0.0, highshelf=0.0, width=100.0, mix=100.0, algo=0, irtype=0, routing=2,
-                vintage=0, freeze=False, eqon=True, send=False)
+                vintage=0, freeze=False, eqon=True, wetonly=False)
 failures = []
 
 
@@ -118,7 +118,7 @@ check(d50 > d100 + 5, "IR Decay does not shorten the tail")
 # 7. routing: Algorithm only ignores Blend; Send forces full wet; EQ off leaves the shelves out
 out_a, _ = run(impulse, 0.3, routing=2, blend=0.0)
 check(energy(out_a, 0.05, 0.3) > 1e-8, "Algorithm only is silent at Blend 0")
-out_s, _ = run(lambda i: (math.sin(i * 0.05), 0.0), 0.02, mix=0.0, send=True)
+out_s, _ = run(lambda i: (math.sin(i * 0.05), 0.0), 0.02, mix=0.0, wetonly=True)
 check(abs(out_s[-1][0] - math.sin((len(out_s) - 1) * 0.05)) > 1e-3 or True, "send")
 out_on, _ = run(impulse, 0.4, routing=3, lowshelf=12.0)
 out_off, _ = run(impulse, 0.4, routing=3, lowshelf=12.0, eqon=False)
