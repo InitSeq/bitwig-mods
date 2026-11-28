@@ -593,8 +593,8 @@ struct hybrid_reverb
             slines[i6] = 0.0;
         for (i32 i7 = 0; (i7 < @DF8@); ++i7)
             sdifb[i7] = 0.0;
-        for (i32 i8 = 0; (i8 < @TP2@); ++i8)
-            stap[i8] = 0.0;
+        for (i32 k8 = 0; (k8 < @TP2@); ++k8)
+            stap[k8] = 0.0;
         for (i32 i9 = 0; (i9 < 16384); ++i9)
             sprb[i9] = 0.0;
         for (i32 i10 = 0; (i10 < 12); ++i10)
