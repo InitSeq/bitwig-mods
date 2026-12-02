@@ -1,0 +1,338 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "scroll-actions-mac",
+    "name": "Interface: Scroll Actions Mac",
+    "version": "0.1.0-dev.1",
+    "author": "InitSeq, based on Scroll Actions by eynsai",
+    "description": "Choose what the mouse wheel, trackpad scrolling and pinch do with each combination of Shift, Ctrl, Alt and Cmd: pan or zoom along either axis with adjustable speeds. A macOS version of eynsai's Scroll Actions with the Cmd key added",
+    "area": "Interface",
+    "documentation": "readme",
+    "homepage": "https://github.com/InitSeq/bitwig-mods/tree/main/scroll-actions-mac"
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    },
+    "license": {
+      "kind": "file",
+      "path": "LICENSE",
+      "media_type": "text/plain"
+    }
+  },
+  "registrations": [
+    {
+      "id": "preferences",
+      "consumer": "preferences-composition-framework",
+      "descriptor": "preferences.properties",
+      "jar": "helper.jar"
+    }
+  ],
+  "requires": [
+    {
+      "id": "preferences-composition-framework",
+      "min_version": "1.0.0"
+    }
+  ],
+  "targets": {
+    "dVg.beI": {
+      "kind": "method",
+      "owner": "dVg",
+      "name": "beI",
+      "descriptor": "(DDLcom/bitwig/base/geom/mLC;Leqw;)Ldty;"
+    },
+    "dVg.Gef": {
+      "kind": "method",
+      "owner": "dVg",
+      "name": "Gef",
+      "descriptor": "(DDLcom/bitwig/base/geom/mLC;Leqw;)Ldty;"
+    },
+    "dVg.a_": {
+      "kind": "method",
+      "owner": "dVg",
+      "name": "a_",
+      "descriptor": "(DDLeqw;)LdxL;"
+    },
+    "dty.beI": {
+      "kind": "method",
+      "owner": "dty",
+      "name": "beI",
+      "descriptor": "(LdLm;)V"
+    },
+    "eqw.beI": {
+      "kind": "method",
+      "owner": "eqw",
+      "name": "beI",
+      "descriptor": "()Z"
+    },
+    "dVk.beI": {
+      "kind": "method",
+      "owner": "dVk",
+      "name": "beI",
+      "descriptor": "(LdLl;)V"
+    },
+    "dVg.Lna": {
+      "kind": "method",
+      "owner": "dVg",
+      "name": "Lna",
+      "descriptor": "()D"
+    },
+    "dVg.wGt": {
+      "kind": "method",
+      "owner": "dVg",
+      "name": "wGt",
+      "descriptor": "(J)J"
+    },
+    "dVm.beI": {
+      "kind": "method",
+      "owner": "dVm",
+      "name": "beI",
+      "descriptor": "(LdLl;)V"
+    },
+    "dUD.beI": {
+      "kind": "method",
+      "owner": "dUD",
+      "name": "beI",
+      "descriptor": "(ID)V"
+    },
+    "dUD.Gef": {
+      "kind": "method",
+      "owner": "dUD",
+      "name": "Gef",
+      "descriptor": "(ID)V"
+    },
+    "dVg.af": {
+      "kind": "field",
+      "owner": "dVg",
+      "name": "af",
+      "descriptor": "Z"
+    },
+    "dVk.sCA": {
+      "kind": "field",
+      "owner": "dVk",
+      "name": "sCA",
+      "descriptor": "Lcom/bitwig/base/geom/mLC;"
+    },
+    "dVm.sCA": {
+      "kind": "field",
+      "owner": "dVm",
+      "name": "sCA",
+      "descriptor": "Lcom/bitwig/base/geom/mLC;"
+    }
+  },
+  "hooks": [
+    {
+      "id": "wheel-decision",
+      "target": "dVg.beI",
+      "transform": "WRAP_OBJECT_RETURN",
+      "returns": "all",
+      "bridge": {
+        "method": "decide",
+        "descriptor": "(Ldty;LdVg;Lcom/bitwig/base/geom/mLC;Leqw;)Ldty;",
+        "args": [
+          "this",
+          "arg5",
+          "arg6"
+        ]
+      }
+    },
+    {
+      "id": "pan-lookup",
+      "target": "dVg.Gef",
+      "transform": "WRAP_OBJECT_RETURN",
+      "returns": "all",
+      "bridge": {
+        "method": "pan",
+        "descriptor": "(Ldty;LdVg;Lcom/bitwig/base/geom/mLC;Leqw;)Ldty;",
+        "args": [
+          "this",
+          "arg5",
+          "arg6"
+        ]
+      }
+    },
+    {
+      "id": "pinch-lookup",
+      "target": "dVg.a_",
+      "transform": "WRAP_OBJECT_RETURN",
+      "returns": "all",
+      "bridge": {
+        "method": "pinch",
+        "descriptor": "(LdxL;LdVg;Leqw;)LdxL;",
+        "args": [
+          "this",
+          "arg5"
+        ]
+      }
+    },
+    {
+      "id": "pinch-begin",
+      "target": "dty.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "pinchBegin",
+        "descriptor": "(Ldty;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "pinch-fine",
+      "target": "dty.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "eqw.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "pinchFine",
+        "descriptor": "(Leqw;)Z",
+        "args": []
+      }
+    },
+    {
+      "id": "pinch-end",
+      "target": "dty.beI",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "returns": "all",
+      "bridge": {
+        "method": "pinchEnd",
+        "descriptor": "()V",
+        "args": []
+      }
+    },
+    {
+      "id": "scroll-input",
+      "target": "dVk.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "scrollInput",
+        "descriptor": "(LdVk;LdLl;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "scroll-shift-clicks",
+      "target": "dVk.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "eqw.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "scrollShiftClicks",
+        "descriptor": "(Leqw;)Z",
+        "args": []
+      }
+    },
+    {
+      "id": "scroll-shift-pixels",
+      "target": "dVk.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "eqw.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "scrollShiftPixels",
+        "descriptor": "(Leqw;)Z",
+        "args": []
+      }
+    },
+    {
+      "id": "scroll-click-step",
+      "target": "dVk.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dVg.Lna",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "scrollClickStep",
+        "descriptor": "(LdVg;)D",
+        "args": []
+      }
+    },
+    {
+      "id": "scroll-pixels",
+      "target": "dVk.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dVg.wGt",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "scrollPixels",
+        "descriptor": "(LdVg;J)J",
+        "args": []
+      }
+    },
+    {
+      "id": "zoom-input",
+      "target": "dVm.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "zoomInput",
+        "descriptor": "(LdVm;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "zoom-clicks",
+      "target": "dVm.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dUD.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "zoomClicks",
+        "descriptor": "(LdUD;ID)V",
+        "args": []
+      }
+    },
+    {
+      "id": "zoom-pixels",
+      "target": "dVm.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dUD.Gef",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "zoomPixels",
+        "descriptor": "(LdUD;ID)V",
+        "args": []
+      }
+    }
+  ],
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.initseq.scrollactionsmac.ScrollActionsHooks"
+  },
+  "opens": [
+    "dVg.af",
+    "dVk.sCA",
+    "dVm.sCA"
+  ]
+}
