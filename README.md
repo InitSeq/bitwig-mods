@@ -5,13 +5,13 @@ Mods for Bitwig Studio, loaded with [Patchbay](https://github.com/shaboogen-dev/
 | Mod | Download |
 |---|---|
 | Piano Roll: Note Generator | `note-generator-0.7.0-dev.1.zip` |
-| Track: Colour Tracks by Group | `group-colours-0.1.0-dev.1.zip` |
+| Track: Colour Tracks by Group | `group-colours-0.2.0-dev.1.zip` |
 | Interface: Scroll Actions Mac | `scroll-actions-mac-0.1.0-dev.1.zip` |
 
 Get the ZIPs from [Releases](../../releases) and add them in Patchbay with **Mods → Add Mod…**, or add this repository as a mod source in Patchbay Launcher.
 
 - [Piano Roll: Note Generator](note-generator/README.md): generates chords or a melody in the project's key, laid out in a form such as A A A B, over a time selection or the whole clip, with the options in a dialog. Prototype, for Bitwig Studio 6.1.7 on macOS.
-- [Track: Colour Tracks by Group](group-colours/README.md): gives the tracks inside a group (folder) the group's colour, from the track header's right-click menu, one undo step. Prototype, for Bitwig Studio 6.1.7 on macOS.
+- [Track: Colour Tracks by Group](group-colours/README.md): gives the tracks inside a group (folder) the group's colour with one right-click command, one undo step. Prototype, for Bitwig Studio 6.1.7 on macOS.
 - [Interface: Scroll Actions Mac](scroll-actions-mac/README.md): a macOS version of eynsai's [Scroll Actions](https://github.com/eynsai/bitwig-mods/tree/main/scroll-actions) (MIT) with the Cmd key added: choose what the mouse wheel does with each combination of Shift, Ctrl, Alt and Cmd. For Bitwig Studio 6.1.7 on macOS.
 
 ## Devices

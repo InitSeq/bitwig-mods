@@ -51,14 +51,6 @@ final class GroupColours {
         return false;
     }
 
-    /** True if a selected object is a group. */
-    static boolean anyGroup(List<Object> items) {
-        for (Object item : items) {
-            if (item instanceof GJy group && isGroup(group)) return true;
-        }
-        return false;
-    }
-
     /** A real group track: not null and not the project's top level (which has no group above it). */
     private static boolean isGroup(GJy group) {
         return group != null && group.QJW() != null;
@@ -88,32 +80,6 @@ final class GroupColours {
         if (ok) report(changed[0]);
     }
 
-    /** A selected group: everything inside it, groups inside included, takes its colour. */
-    static void wholeGroup(List<Object> items) {
-        CmH project = projectOf(items);
-        if (project == null) return;
-        int[] changed = {0};
-        boolean ok = inOneStep(project, "Colour Everything Inside Like Group", () -> {
-            for (Object item : items) {
-                if (item instanceof GJy group && isGroup(group)) changed[0] += colourAllInside(group, group.Gak());
-            }
-        });
-        if (ok) report(changed[0]);
-    }
-
-    /** Every group in the project: each track takes the colour of the group it sits in. */
-    static void project(ActionContext context) {
-        CmH project = projectOf(selected(context));
-        if (project == null) return;
-        int[] changed = {0};
-        boolean ok = inOneStep(project, "Colour All Tracks Like Their Group", () -> {
-            for (Object item : children(project.svk())) { // svk: the project's top level
-                if (item instanceof GJy group) changed[0] += colourByNearestGroup(group);
-            }
-        });
-        if (ok) report(changed[0]);
-    }
-
     // ---- colouring ---------------------------------------------------------------------------
 
     /** Each track inside the group takes the group's colour; a group inside does the same with its own. */
@@ -123,16 +89,6 @@ final class GroupColours {
         for (Object item : children(group)) {
             if (item instanceof GJy inner) changed += colourByNearestGroup(inner);
             else if (item instanceof sJU track) changed += paint(track, colour);
-        }
-        return changed;
-    }
-
-    /** Everything inside the group, groups inside and their tracks too, takes the colour. */
-    private static int colourAllInside(GJy group, SZB colour) {
-        int changed = 0;
-        for (Object item : children(group)) {
-            if (item instanceof sJU track) changed += paint(track, colour);
-            if (item instanceof GJy inner) changed += colourAllInside(inner, colour);
         }
         return changed;
     }

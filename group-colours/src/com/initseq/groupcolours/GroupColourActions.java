@@ -5,8 +5,8 @@ import bml.actions.Actions;
 import bml.actions.Menu;
 
 /**
- * The mod's actions: rows in the track header's right-click menu, and real Bitwig actions (no key
- * of their own) that can be given a shortcut in Settings > Shortcuts, category Arranger.
+ * One action: a row in the track header's right-click menu, and a real Bitwig action (no key of
+ * its own) that can be given a shortcut in Settings > Shortcuts, category Arranger.
  */
 public final class GroupColourActions implements ActionProvider {
     @Override
@@ -16,16 +16,5 @@ public final class GroupColourActions implements ActionProvider {
                .category("arranger")
                .visibleWhen(context -> GroupColours.anyInGroup(GroupColours.selected(context)))
                .onRun(context -> GroupColours.likeGroup(GroupColours.selected(context)));
-        actions.action("group_colours_whole_group", "Colour Everything in Group Like Group")
-               .menuLabel("Colour Everything Inside Like Group")
-               .in(Menu.selection("track"))
-               .category("arranger")
-               .visibleWhen(context -> GroupColours.anyGroup(GroupColours.selected(context)))
-               .onRun(context -> GroupColours.wholeGroup(GroupColours.selected(context)));
-        actions.action("group_colours_project", "Colour All Tracks Like Their Group")
-               .menuLabel("Colour All Tracks Like Their Group (Project)")
-               .in(Menu.selection("track"))
-               .category("arranger")
-               .onRun(context -> GroupColours.project(context));
     }
 }

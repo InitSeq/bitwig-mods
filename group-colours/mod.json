@@ -4,9 +4,9 @@
     "id": "group-colours",
     "name": "Track: Colour Tracks by Group",
     "area": "Track",
-    "version": "0.1.0-dev.1",
+    "version": "0.2.0-dev.1",
     "author": "InitSeq",
-    "description": "Gives the tracks inside a group the group's colour. Right-click a group or tracks inside one and choose Colour Tracks Like Their Group, or colour the whole project at once. One undo step each",
+    "description": "Gives the tracks inside a group the group's colour. Right-click a group, or tracks inside one, and choose Colour Tracks Like Their Group. A group inside keeps its own colour and passes it on. One undo step",
     "documentation": "readme"
   },
   "built_against": {
